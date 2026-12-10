@@ -73,7 +73,7 @@ Keep `users.csv` in the same folder as `csv_to_db.py`. Problems 1 and 2 need an 
 | LLM | A |
 | Deep Learning | B |
 | AI | A |
-| ML | A |
+| ML | B |
 
 A = can code independently, B = can code under supervision, C = little or no understanding.
 
