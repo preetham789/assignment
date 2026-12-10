@@ -61,3 +61,53 @@ Keep `users.csv` in the same folder as `csv_to_db.py`. Problems 1 and 2 need an 
 ## Notes
 
 - `books_api.py` adds new rows on every run. Delete `books.db` for a clean table.
+
+# Assignment 2 and 3
+
+## Assignment 2
+
+### 1. Self-rating
+
+| Area | Rating |
+|------|--------|
+| LLM | A |
+| Deep Learning | B |
+| AI | A |
+| ML | A |
+
+A = can code independently, B = can code under supervision, C = little or no understanding.
+
+### 2. Key components of an LLM chatbot
+
+- **Interface:** a web or chat UI that sends messages to a backend API (FastAPI).
+- **Orchestration:** LangChain or LangGraph builds the prompt, calls the model and tools, and handles errors.
+- **LLM:** a hosted model (GPT, Claude, LLaMA on Groq) or a self-hosted one.
+- **Retrieval (RAG):** documents are chunked, embedded and stored in a vector database. The closest chunks are added to the prompt so answers come from real content.
+- **Memory:** recent chat history in the prompt, plus a database for long-term context.
+- **Guardrails:** checks for unsafe content, prompt injection and unsupported answers.
+- **Evaluation:** logging, latency tracking and tests on a labeled question set.
+
+Flow: user message, guardrails, retrieval, prompt, LLM, answer check, reply.
+
+### 3. Vector databases
+
+A vector database stores embeddings, which are lists of numbers that capture the meaning of text or images. A search returns the items closest to the query vector, so it matches meaning instead of exact keywords. Approximate nearest neighbor indexes like HNSW keep it fast on millions of vectors. Most also support metadata filters and hybrid (vector plus keyword) search.
+
+**Problem:** a bank chatbot over about 5 million policy chunks. Each department sees only its own documents, and data must stay on the bank's servers.
+
+**Choice: Qdrant, self-hosted.**
+- Metadata filtering handles department-level access.
+- Hybrid search helps with exact terms like policy codes.
+- Runs in Docker or Kubernetes, so data stays on-premise.
+
+ChromaDB suits prototypes, pgvector suits small PostgreSQL setups, and Pinecone is cloud-only, so I ruled them out here.
+
+## Assignment 3
+
+**Project:** Finance RAG System
+**Link:** https://github.com/preetham789/finance-rag
+
+**Why it's hard:**
+1. Banking PDFs mix tables and varied layouts, so turning 9,155 pages into 33,229 useful chunks took a lot of tuning.
+2. Vector search missed exact terms, so I built hybrid retrieval (dense plus BM25) and reached 0.822 retrieval relevance.
+3. Wrong answers are costly in finance, so I added answer verification, page citations and a 63-question test set, and measured 0% hallucination.
